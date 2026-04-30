@@ -1,0 +1,5 @@
+2026-04-29 20:21:26,854 - agent - DEBUG -logger_handler.py:53 - debug
+2026-04-29 20:21:26,854 - agent - INFO -logger_handler.py:54 - info
+2026-04-29 20:21:26,854 - agent - WARNING -logger_handler.py:55 - warning
+2026-04-29 20:21:26,854 - agent - ERROR -logger_handler.py:56 - error
+2026-04-29 20:21:26,854 - agent - CRITICAL -logger_handler.py:57 - critical
