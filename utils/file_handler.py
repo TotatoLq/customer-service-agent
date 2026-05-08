@@ -3,7 +3,7 @@ import os
 import hashlib
 from utils.logger_handler import logger
 from langchain_core.documents import Document
-from langchain_community.document_loaders import PyPDFLoader,TextLoader
+from langchain_community.document_loaders import PyPDFLoader, TextLoader, CSVLoader
 
 
 def get_file_md5_hex(file_path: str):
@@ -51,5 +51,14 @@ def listdir_with_allowed_type(path:str,allowed_types:tuple[str]):   # 返回文�
 def pdf_loader(file_path: str,passwd=None)->list[ Document]:
     return PyPDFLoader(file_path,passwd).load()
 
-def text_loader(file_path: str)->list[ Document]:
-    return TextLoader(file_path).load()
+def txt_loader(file_path: str)->list[ Document]:
+    return TextLoader(file_path,encoding="utf-8").load()
+
+def csv_loader(filepath: str, source_column=None, encoding='utf-8', csv_args=None) -> list[Document]:
+    loader = CSVLoader(
+        filepath,
+        source_column=source_column,
+        encoding=encoding,
+        csv_args=csv_args,
+    )
+    return loader.load()

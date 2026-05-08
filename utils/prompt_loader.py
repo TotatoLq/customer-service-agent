@@ -1,0 +1,51 @@
+from utils.config_handler import prompts_config
+from utils.path_tool import get_abs_path
+from utils.logger_handler import logger
+def load_system_prompts():
+    try:
+        system_prompt_path=get_abs_path(prompts_config["main_prompt_path"])
+    except KeyError as e:
+        logger.error(f"[load_system_prompts]解析系统提示词文件路径失败: {str(e)}")
+        raise e
+
+    try:
+        return open(system_prompt_path,"r",encoding="utf-8").read()
+    except FileNotFoundError as e:
+        logger.error(f"[load_system_prompts]系统提示词文件不存在: {system_prompt_path},{str(e)}")
+        raise e
+    except Exception as e:
+        logger.error(f"[load_system_prompts]系统提示词文件读取失败: {system_prompt_path},{str(e)}")
+        raise e
+
+
+def load_report_prompts():
+    try:
+        report_prompt_path = get_abs_path(prompts_config["report_prompt_path"])
+    except KeyError as e:
+        logger.error(f"[report_prompt_path]解析系统提示词文件路径失败: {str(e)}")
+        raise e
+
+    try:
+        return open(report_prompt_path, "r", encoding="utf-8").read()
+    except FileNotFoundError as e:
+        logger.error(f"[report_prompt_path]系统提示词文件不存在: {report_prompt_path},{str(e)}")
+        raise e
+    except Exception as e:
+        logger.error(f"[report_prompt_path]系统提示词文件读取失败: {report_prompt_path},{str(e)}")
+        raise e
+
+def load_rag_prompts():
+    try:
+        rag_prompt_path = get_abs_path(prompts_config["rag_prompt_path"])
+    except KeyError as e:
+        logger.error(f"[rag_prompt_path]解析系统提示词文件路径失败: {str(e)}")
+        raise e
+
+    try:
+        return open(rag_prompt_path, "r", encoding="utf-8").read()
+    except FileNotFoundError as e:
+        logger.error(f"[rag_prompt_path]系统提示词文件不存在: {rag_prompt_path},{str(e)}")
+        raise e
+    except Exception as e:
+        logger.error(f"[rag_prompt_path]系统提示词文件读取失败: {rag_prompt_path},{str(e)}")
+        raise e
