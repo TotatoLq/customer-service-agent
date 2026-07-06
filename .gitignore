@@ -1,0 +1,12 @@
+.env
+*.env
+
+.idea/
+__pycache__/
+*.pyc
+
+logs/
+chroma_db/
+rag/chroma_db/
+*.sqlite3
+md5.text
